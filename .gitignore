@@ -1,0 +1,6 @@
+.venv/
+data/raw/
+data/clean/
+.ipynb_checkpoints/
+.env
+.DS_Store
