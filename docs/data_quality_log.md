@@ -16,3 +16,5 @@ Profiling notebook: notebooks/01_profiling.ipynb
 | 9 | products | Missing weight and dimensions | 2 products | Cannot test bulky-product hypothesis | Exclude from H3 only |
 | 10 | reviews | Empty comment title / message | 88.3% / 58.7% | Normal: most customers only give stars | No action; text analysis uses available comments |
 | 11 | orders | Missing approval / carrier dates | 160 / 1,783 | Mostly canceled or unfinished orders | No action; filtered out with delivered-only rule |
+| 12 | orders | Sparse months at start and end of data | 2016 (Sep–Dec) and Sep–Oct 2018 | Trend lines would be misleading | Use Jan 2017 – Aug 2018 for trends |
+| 13 | orders | No orders at all in Nov 2016 | 1 month | Gap breaks time series | Excluded with rule 12 |
