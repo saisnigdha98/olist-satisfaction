@@ -18,3 +18,6 @@ Profiling notebook: notebooks/01_profiling.ipynb
 | 11 | orders | Missing approval / carrier dates | 160 / 1,783 | Mostly canceled or unfinished orders | No action; filtered out with delivered-only rule |
 | 12 | orders | Sparse months at start and end of data | 2016 (Sep–Dec) and Sep–Oct 2018 | Trend lines would be misleading | Use Jan 2017 – Aug 2018 for trends |
 | 13 | orders | No orders at all in Nov 2016 | 1 month | Gap breaks time series | Excluded with rule 12 |
+| 14 | orders | Delivered on the same day as purchase | 13 (0.01%) | Possible data error or very fast local delivery | Keep; too few to affect KPIs |
+| 15 | orders | Delivery took more than 60 days | 288 (0.3%) | Extreme values pull the mean up | Keep; use median as typical value |
+| 16 | orders | Arrived 60+ days before promised date | 34 (0.04%) | Promised date may be wrong | Keep; too few to affect KPIs |
