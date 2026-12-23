@@ -21,3 +21,6 @@ Profiling notebook: notebooks/01_profiling.ipynb
 | 14 | orders | Delivered on the same day as purchase | 13 (0.01%) | Possible data error or very fast local delivery | Keep; too few to affect KPIs |
 | 15 | orders | Delivery took more than 60 days | 288 (0.3%) | Extreme values pull the mean up | Keep; use median as typical value |
 | 16 | orders | Arrived 60+ days before promised date | 34 (0.04%) | Promised date may be wrong | Keep; too few to affect KPIs |
+| 17 | items | Orders with 2+ sellers | 1,278 orders (1.3%) | Unclear which seller caused a late order | Count the order against every seller in it |
+| 18 | orders / items | Orders with no items | 775 orders | Cannot be linked to sellers or categories | Exclude from seller and category analysis |
+| 19 | translation | Categories missing English name | 2 categories | Would show as blank in charts | Add English names manually in cleaning |
