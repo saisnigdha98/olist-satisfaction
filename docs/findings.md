@@ -26,3 +26,10 @@ Period: Jan 2017 – Aug 2018, delivered orders with a review.
   - Most have low late rates (e.g. 3.9%, 1.7%) → their problem is mostly product/listing, not delivery.
   - One large seller (7c67e144…, 967 orders, 186,570 BRL) needs an account-manager conversation, not removal.
 - Even removing all 21 would only cut the bad-review share from 14.7% to ~13.6% → sellers are part of the fix, not all of it.
+
+## H2 – North and Northeast get more late deliveries: PARTLY SUPPORTED
+- Northeast: 12.8% late, ~2x Southeast (6.1%) and South (5.9%). 6 of the 7 worst states are in the Northeast; worst is AL (21.5% late, 24.5 days).
+- North: longest delivery (22.5 days) but only 8.6% late → longer promised dates already work there.
+- Implication: Northeast promised dates are too optimistic; adjust them like the North.
+- Surprise: Rio de Janeiro (Southeast) is 12.1% late with 18.3% bad reviews on 12,310 orders ≈ 1,490 late orders, more than the whole Northeast (~1,150). Hidden by the Southeast average.
+- Late % and bad-review % move together across regions, consistent with H1.

@@ -128,3 +128,38 @@ SELECT SUM(on_watchlist) AS watchlist_sellers,
        ROUND(100 * SUM(CASE WHEN on_watchlist = 1 THEN low_reviews END) / SUM(low_reviews), 1) AS pct_of_low_reviews,
        ROUND(100 * SUM(CASE WHEN on_watchlist = 1 THEN revenue END)     / SUM(revenue), 1)     AS pct_of_revenue
 FROM flagged;
+
+
+
+ --- H2 
+
+ -- H2: delivery and reviews by region
+SELECT CASE
+         WHEN customer_state IN ('AC','AP','AM','PA','RO','RR','TO')           THEN 'North'
+         WHEN customer_state IN ('AL','BA','CE','MA','PB','PE','PI','RN','SE') THEN 'Northeast'
+         WHEN customer_state IN ('DF','GO','MT','MS')                          THEN 'Center-West'
+         WHEN customer_state IN ('ES','MG','RJ','SP')                          THEN 'Southeast'
+         WHEN customer_state IN ('PR','RS','SC')                               THEN 'South'
+       END AS region,
+       COUNT(*)                           AS orders,
+       ROUND(AVG(delivery_days), 1)       AS avg_delivery_days,
+       ROUND(100 * AVG(is_late), 1)       AS late_pct,
+       ROUND(100 * AVG(is_low_review), 1) AS low_review_pct
+FROM vw_orders
+WHERE in_period = 1
+GROUP BY region
+ORDER BY late_pct DESC;
+
+
+-- H2: top 10 states by late delivery (300+ orders)
+SELECT customer_state,
+       COUNT(*)                           AS orders,
+       ROUND(AVG(delivery_days), 1)       AS avg_delivery_days,
+       ROUND(100 * AVG(is_late), 1)       AS late_pct,
+       ROUND(100 * AVG(is_low_review), 1) AS low_review_pct
+FROM vw_orders
+WHERE in_period = 1
+GROUP BY customer_state
+HAVING orders >= 300
+ORDER BY late_pct DESC
+LIMIT 10;
