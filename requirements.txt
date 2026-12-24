@@ -13,6 +13,7 @@ cffi==2.1.1
 charset-normalizer==3.5.3
 comm==0.2.3
 contourpy==1.4.0
+cryptography==51.0.1
 cycler==0.12.1
 debugpy==1.8.23
 defusedxml==0.7.1
@@ -78,6 +79,7 @@ Pygments==2.21.0
 PyMySQL==1.2.4
 pyparsing==3.3.4
 python-dateutil==4.0.0
+python-dotenv==1.2.4
 python-json-logger==4.2.0
 PyYAML==6.0.5
 pyzmq==27.3.0
