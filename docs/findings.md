@@ -33,3 +33,11 @@ Period: Jan 2017 – Aug 2018, delivered orders with a review.
 - Implication: Northeast promised dates are too optimistic; adjust them like the North.
 - Surprise: Rio de Janeiro (Southeast) is 12.1% late with 18.3% bad reviews on 12,310 orders ≈ 1,490 late orders, more than the whole Northeast (~1,150). Hidden by the Southeast average.
 - Late % and bad-review % move together across regions, consistent with H1.
+
+## H5 – Multi-item orders get worse reviews: STRONGLY SUPPORTED
+- Bad-review share: 1 item 11.3%, 2 items 25.4%, 3+ items 31.1%.
+- Orders with 2+ sellers: 47.1% bad reviews vs 12.3% for 1 seller (~4x), on 1,272 orders.
+- These orders are rarely late (2+ sellers: 1.0% late) → not a delivery-speed problem.
+- Likely cause: split parcels from different sellers → customers think items are missing; review request may arrive before all parcels.
+- Data caution: one delivery date per order may only reflect the first parcel → ask IT.
+- Cheap fixes: tell customers parcels arrive separately; send review request after the last parcel.

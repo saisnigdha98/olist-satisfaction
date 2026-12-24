@@ -163,3 +163,29 @@ GROUP BY customer_state
 HAVING orders >= 300
 ORDER BY late_pct DESC
 LIMIT 10;
+
+
+---H5 
+
+-- H5: reviews by number of items in the order
+SELECT CASE WHEN item_count = 1 THEN '1 item'
+            WHEN item_count = 2 THEN '2 items'
+            ELSE '3+ items' END             AS basket,
+       COUNT(*)                            AS orders,
+       ROUND(100 * AVG(is_late), 1)        AS late_pct,
+       ROUND(100 * AVG(is_low_review), 1)  AS low_review_pct
+FROM vw_orders
+WHERE in_period = 1
+GROUP BY basket
+ORDER BY basket;
+
+
+-- H5: reviews by number of sellers in the order
+SELECT CASE WHEN seller_count = 1 THEN '1 seller'
+            ELSE '2+ sellers' END           AS sellers_in_order,
+       COUNT(*)                            AS orders,
+       ROUND(100 * AVG(is_late), 1)        AS late_pct,
+       ROUND(100 * AVG(is_low_review), 1)  AS low_review_pct
+FROM vw_orders
+WHERE in_period = 1
+GROUP BY sellers_in_order;
