@@ -37,3 +37,94 @@ GROUP BY category
 HAVING orders >= 500
 ORDER BY low_review_pct DESC
 LIMIT 10;
+
+
+
+
+-- H4: sellers with the most bad reviews (50+ reviewed orders)
+
+
+WITH seller_stats AS (
+    SELECT seller_id,
+           COUNT(DISTINCT CASE WHEN review_score IS NOT NULL THEN order_id END) AS reviewed_orders,
+           COUNT(DISTINCT CASE WHEN is_low_review = 1 THEN order_id END)        AS low_reviews,
+           COUNT(DISTINCT CASE WHEN is_late = 1 THEN order_id END)              AS late_orders
+    FROM vw_order_items
+    WHERE in_period = 1
+    GROUP BY seller_id
+)
+SELECT seller_id,
+       reviewed_orders,
+       low_reviews,
+       ROUND(100 * low_reviews / reviewed_orders, 1) AS low_review_pct,
+       ROUND(100 * late_orders / reviewed_orders, 1) AS late_pct
+FROM seller_stats
+WHERE reviewed_orders >= 50
+ORDER BY low_reviews DESC
+LIMIT 15;
+
+-- H4: are bad reviews concentrated? Top 10% of sellers: share of bad reviews vs share of orders
+WITH seller_stats AS (
+    SELECT seller_id,
+           COUNT(DISTINCT order_id)                                      AS orders,
+           COUNT(DISTINCT CASE WHEN is_low_review = 1 THEN order_id END) AS low_reviews
+    FROM vw_order_items
+    WHERE in_period = 1
+    GROUP BY seller_id
+),
+ranked AS (
+    SELECT seller_id, orders, low_reviews,
+           ROW_NUMBER() OVER (ORDER BY low_reviews DESC) AS rn,
+           COUNT(*)          OVER () AS n_sellers,
+           SUM(low_reviews)  OVER () AS total_low,
+           SUM(orders)       OVER () AS total_orders
+    FROM seller_stats
+)
+SELECT MAX(n_sellers) AS sellers,
+       ROUND(100 * SUM(CASE WHEN rn <= n_sellers * 0.10 THEN low_reviews END) / MAX(total_low), 1)    AS top10_share_of_low_reviews,
+       ROUND(100 * SUM(CASE WHEN rn <= n_sellers * 0.10 THEN orders END)      / MAX(total_orders), 1) AS top10_share_of_orders
+FROM ranked;
+
+-- H4: seller watch list (50+ reviewed orders and 25%+ bad reviews)
+WITH seller_stats AS (
+    SELECT seller_id,
+           COUNT(DISTINCT CASE WHEN review_score IS NOT NULL THEN order_id END) AS reviewed_orders,
+           COUNT(DISTINCT CASE WHEN is_low_review = 1 THEN order_id END)        AS low_reviews,
+           COUNT(DISTINCT CASE WHEN is_late = 1 THEN order_id END)              AS late_orders,
+           SUM(price) AS revenue
+    FROM vw_order_items
+    WHERE in_period = 1
+    GROUP BY seller_id
+)
+SELECT seller_id,
+       reviewed_orders,
+       low_reviews,
+       ROUND(100 * low_reviews / reviewed_orders, 1) AS low_review_pct,
+       ROUND(100 * late_orders / reviewed_orders, 1) AS late_pct,
+       ROUND(revenue) AS revenue_brl
+FROM seller_stats
+WHERE reviewed_orders >= 50
+  AND low_reviews / reviewed_orders >= 0.25
+ORDER BY low_review_pct DESC;
+
+-- H4: watch list impact – how many sellers, share of bad reviews, share of revenue
+WITH seller_stats AS (
+    SELECT seller_id,
+           COUNT(DISTINCT CASE WHEN review_score IS NOT NULL THEN order_id END) AS reviewed_orders,
+           COUNT(DISTINCT CASE WHEN is_low_review = 1 THEN order_id END)        AS low_reviews,
+           SUM(price) AS revenue
+    FROM vw_order_items
+    WHERE in_period = 1
+    GROUP BY seller_id
+),
+flagged AS (
+    SELECT *,
+           CASE WHEN reviewed_orders >= 50
+                 AND low_reviews / reviewed_orders >= 0.25 THEN 1 ELSE 0 END AS on_watchlist
+    FROM seller_stats
+)
+SELECT SUM(on_watchlist) AS watchlist_sellers,
+       COUNT(*)          AS all_sellers,
+       ROUND(100 * SUM(CASE WHEN on_watchlist = 1 THEN low_reviews END) / SUM(low_reviews), 1) AS pct_of_low_reviews,
+       ROUND(100 * SUM(CASE WHEN on_watchlist = 1 THEN revenue END)     / SUM(revenue), 1)     AS pct_of_revenue
+FROM flagged;
