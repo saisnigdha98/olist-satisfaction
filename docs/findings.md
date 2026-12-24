@@ -41,3 +41,14 @@ Period: Jan 2017 – Aug 2018, delivered orders with a review.
 - Likely cause: split parcels from different sellers → customers think items are missing; review request may arrive before all parcels.
 - Data caution: one delivery date per order may only reflect the first parcel → ask IT.
 - Cheap fixes: tell customers parcels arrive separately; send review request after the last parcel.
+
+## H7 – Black Friday 2017 and May 2018 strike caused delivery spikes: PARTLY SUPPORTED
+- Black Friday: week of 20 Nov 2017 had 2,915 orders (~2x normal), 17.3% late, 19.9% bad reviews; normal again by mid-December.
+- Truckers' strike: small effect. Orders placed the week before (14 May) were 12.1% late; strike weeks only 4.0% and 0.4% late (promised dates likely extended — confirm with stakeholder).
+- Biggest crisis: Feb–Mar 2018 (14.1% and 19.0% late; 19.4% and 21.2% bad reviews) — NOT explained by either event → question for stakeholder.
+- Bad reviews rise and fall with late delivery month by month (consistent with H1).
+
+## Key reframe – satisfaction is spiking, not slipping
+- Bad reviews: ~11–12% in early 2017, ~9.5–10% in Jun–Aug 2018 (best of the period). Delivery also got faster (7.7 days in Aug 2018).
+- The problem is recurring delivery crises, not a steady decline.
+- Caution: orders still in transit at export are excluded, so the latest months may look slightly better than reality.

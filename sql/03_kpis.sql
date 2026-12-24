@@ -189,3 +189,31 @@ SELECT CASE WHEN seller_count = 1 THEN '1 seller'
 FROM vw_orders
 WHERE in_period = 1
 GROUP BY sellers_in_order;
+
+
+--- H7 
+
+
+-- H7: monthly trend of delivery and reviews
+SELECT order_month,
+       COUNT(*)                           AS orders,
+       ROUND(AVG(delivery_days), 1)       AS avg_delivery_days,
+       ROUND(100 * AVG(is_late), 1)       AS late_pct,
+       ROUND(100 * AVG(is_low_review), 1) AS low_review_pct
+FROM vw_orders
+WHERE in_period = 1
+GROUP BY order_month
+ORDER BY order_month;
+
+
+-- H7: weekly view around Black Friday 2017 and the May 2018 strike
+SELECT YEARWEEK(order_purchase_timestamp, 3)     AS year_week,
+       MIN(DATE(order_purchase_timestamp))        AS week_start,
+       COUNT(*)                                   AS orders,
+       ROUND(100 * AVG(is_late), 1)               AS late_pct,
+       ROUND(100 * AVG(is_low_review), 1)         AS low_review_pct
+FROM vw_orders
+WHERE (order_purchase_timestamp >= '2017-11-01' AND order_purchase_timestamp < '2018-01-01')
+   OR (order_purchase_timestamp >= '2018-05-01' AND order_purchase_timestamp < '2018-07-01')
+GROUP BY year_week
+ORDER BY year_week;
