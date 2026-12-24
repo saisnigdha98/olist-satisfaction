@@ -24,3 +24,4 @@ Profiling notebook: notebooks/01_profiling.ipynb
 | 17 | items | Orders with 2+ sellers | 1,278 orders (1.3%) | Unclear which seller caused a late order | Count the order against every seller in it |
 | 18 | orders / items | Orders with no items | 775 orders | Cannot be linked to sellers or categories | Exclude from seller and category analysis |
 | 19 | translation | Categories missing English name | 2 categories | Would show as blank in charts | Add English names manually in cleaning |
+| 20 | geolocation | Coordinates outside Brazil | 42 points | Would place postcodes in the wrong location | Removed before averaging per postcode |
