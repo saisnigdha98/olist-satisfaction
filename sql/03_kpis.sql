@@ -217,3 +217,119 @@ WHERE (order_purchase_timestamp >= '2017-11-01' AND order_purchase_timestamp < '
    OR (order_purchase_timestamp >= '2018-05-01' AND order_purchase_timestamp < '2018-07-01')
 GROUP BY year_week
 ORDER BY year_week;
+
+
+--- H6
+
+
+-- H6: seller cohorts (quarter of first sale) – late % and bad-review %
+WITH first_sale AS (
+    SELECT i.seller_id,
+           MIN(o.order_purchase_timestamp) AS first_sale_date
+    FROM items i
+    JOIN orders o ON o.order_id = i.order_id
+    GROUP BY i.seller_id
+)
+SELECT CONCAT(YEAR(f.first_sale_date), '-Q', QUARTER(f.first_sale_date)) AS seller_cohort,
+       COUNT(DISTINCT v.seller_id)          AS sellers,
+       COUNT(DISTINCT v.order_id)           AS orders,
+       ROUND(100 * AVG(v.is_late), 1)       AS late_pct,
+       ROUND(100 * AVG(v.is_low_review), 1) AS low_review_pct
+FROM vw_order_items v
+JOIN first_sale f ON f.seller_id = v.seller_id
+WHERE v.in_period = 1
+GROUP BY seller_cohort
+ORDER BY seller_cohort;
+
+
+-- H6: new (<90 days since first sale) vs established sellers, Feb–Mar 2018 vs other months
+WITH first_sale AS (
+    SELECT i.seller_id,
+           MIN(o.order_purchase_timestamp) AS first_sale_date
+    FROM items i
+    JOIN orders o ON o.order_id = i.order_id
+    GROUP BY i.seller_id
+),
+tagged AS (
+    SELECT v.order_id, v.is_late, v.is_low_review,
+           CASE WHEN DATEDIFF(o.order_purchase_timestamp, f.first_sale_date) < 90
+                THEN 'New seller (<90 days)' ELSE 'Established seller' END AS seller_type,
+           CASE WHEN v.order_month IN ('2018-02-01', '2018-03-01')
+                THEN 'Feb-Mar 2018' ELSE 'Other months' END AS period
+    FROM vw_order_items v
+    JOIN orders o     ON o.order_id  = v.order_id
+    JOIN first_sale f ON f.seller_id = v.seller_id
+    WHERE v.in_period = 1
+)
+SELECT period,
+       seller_type,
+       COUNT(DISTINCT order_id)           AS orders,
+       ROUND(100 * AVG(is_late), 1)       AS late_pct,
+       ROUND(100 * AVG(is_low_review), 1) AS low_review_pct
+FROM tagged
+GROUP BY period, seller_type
+ORDER BY period, seller_type;
+
+
+--- H7
+
+-- Logistics check: seller handoff vs carrier transit, by month
+
+WITH ship_limit AS (
+    SELECT order_id, MAX(shipping_limit_date) AS shipping_limit
+    FROM items
+    GROUP BY order_id
+)
+SELECT v.order_month,
+       COUNT(*) AS orders,
+       ROUND(AVG(DATEDIFF(o.order_delivered_carrier_date, o.order_approved_at)), 1)          AS seller_days,
+       ROUND(AVG(DATEDIFF(o.order_delivered_customer_date, o.order_delivered_carrier_date)), 1) AS carrier_days,
+       ROUND(100 * AVG(o.order_delivered_carrier_date > s.shipping_limit), 1)                AS seller_missed_pct,
+       ROUND(100 * AVG(v.is_late), 1)                                                         AS late_pct
+FROM vw_orders v
+JOIN orders o     ON o.order_id = v.order_id
+JOIN ship_limit s ON s.order_id = v.order_id
+WHERE v.in_period = 1
+  AND o.order_approved_at IS NOT NULL
+  AND o.order_delivered_carrier_date IS NOT NULL
+GROUP BY v.order_month
+ORDER BY v.order_month;
+
+
+-- Logistics check: carrier transit and late % by region, Feb–Mar 2018 vs other months
+
+
+SELECT CASE
+         WHEN v.customer_state IN ('AC','AP','AM','PA','RO','RR','TO') THEN 'North'
+         WHEN v.customer_state IN ('AL','BA','CE','MA','PB','PE','PI','RN','SE') THEN 'Northeast'
+         WHEN v.customer_state IN ('DF','GO','MT','MS') THEN 'Center-West'
+         WHEN v.customer_state IN ('ES','MG','RJ','SP') THEN 'Southeast'
+         ELSE 'South'
+       END AS region,
+       CASE WHEN v.order_month IN ('2018-02-01', '2018-03-01')
+            THEN 'Feb-Mar 2018' ELSE 'Other months' END AS period,
+       COUNT(*) AS orders,
+       ROUND(AVG(DATEDIFF(o.order_delivered_customer_date, o.order_delivered_carrier_date)), 1) AS carrier_days,
+       ROUND(100 * AVG(v.is_late), 1) AS late_pct
+FROM vw_orders v
+JOIN orders o ON o.order_id = v.order_id
+WHERE v.in_period = 1
+  AND o.order_delivered_carrier_date IS NOT NULL
+GROUP BY region, period
+ORDER BY region, period;
+
+
+-- Logistics check: share of orders with long carrier transit, by month
+-- breadth check 
+
+SELECT v.order_month,
+       COUNT(*) AS orders,
+       ROUND(AVG(DATEDIFF(o.order_delivered_customer_date, o.order_delivered_carrier_date)), 1) AS carrier_days,
+       ROUND(100 * AVG(DATEDIFF(o.order_delivered_customer_date, o.order_delivered_carrier_date) > 15), 1) AS over_15_pct,
+       ROUND(100 * AVG(DATEDIFF(o.order_delivered_customer_date, o.order_delivered_carrier_date) > 25), 1) AS over_25_pct
+FROM vw_orders v
+JOIN orders o ON o.order_id = v.order_id
+WHERE v.in_period = 1
+  AND o.order_delivered_carrier_date IS NOT NULL
+GROUP BY v.order_month
+ORDER BY v.order_month;

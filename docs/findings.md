@@ -52,3 +52,23 @@ Period: Jan 2017 – Aug 2018, delivered orders with a review.
 - Bad reviews: ~11–12% in early 2017, ~9.5–10% in Jun–Aug 2018 (best of the period). Delivery also got faster (7.7 days in Aug 2018).
 - The problem is recurring delivery crises, not a steady decline.
 - Caution: orders still in transit at export are excluded, so the latest months may look slightly better than reality.
+
+## H6 – 2017 seller onboarding push lowered quality: NOT SUPPORTED
+- Seller cohorts: bad reviews 14.6%–15.9% across 2016-Q4 to 2018-Q1; slightly higher for 2017-Q4/2018-Q1, but those sellers mostly sold during the crisis months (timing effect, not quality).
+- Fair comparison, same months: new sellers (<90 days) 13.3% vs established 13.5% bad reviews in normal months.
+- Feb–Mar 2018: late % tripled for BOTH groups (established 16.3%, new 15.0%) → crisis was system-wide (logistics), not caused by new sellers.
+- New sellers were a smaller share of orders during the crisis (~17% vs ~26% normally).
+- Implication: no need to tighten onboarding; investigate carriers/logistics for Feb–Mar 2018.
+
+
+## H7 follow-up – Feb–Mar 2018 logistics check
+- Seller handoff (approved → carrier) stayed ~3 days throughout; seller deadline misses normal in Mar 2018 (8.5%), the worst month for lateness.
+- Carrier transit (carrier → customer) rose from ~8.5 days (Oct 2017) to 13.4 (Feb 2018) and 13.0 (Mar 2018), back to 8.6 in Apr.
+- Every region got 3–4× worse late % in Feb–Mar 2018 (e.g. South 4.2 → 15.9, Southeast 4.7 → 14.9); North/Northeast worst at 27.4%.
+- Conclusion: the crisis was in the carrier stage, nationwide, not caused by sellers.
+- Data gap: no carrier name in the dataset. Request carrier/route data for Feb–Mar 2018 and any known incidents.
+- Side note: high seller deadline misses in Jan–Feb 2017 (22.1%, 17.3%) reflect the platform's early months (low volume).
+
+- Carrier transit (carrier → customer) averaged ~8.5 days in normal months but 13.4 (Feb 2018) and 13.0 (Mar 2018), i.e. 4–5 days slower than usual; back to 8.6 in Apr. No carrier service standard in the data, so "slower" is relative to Olist's own baseline.
+- Breadth check: orders with >15 days in carrier transit rose from ~10–13% (normal months) to ~30% in Feb–Mar 2018; >25 days rose from ~2–4% to 11–13%. A broad slowdown, not a few outliers.
+- Carrier slowdown actually started in Nov 2017 (>15 days: 20.5% Nov, 25.0% Dec, 19.5% Jan), but late % stayed low in Dec–Jan (7.5%, 5.7%). Possible reason: longer delivery estimates over the holidays. Question for stakeholder: were estimates extended in Dec–Jan but not in Feb–Mar?
