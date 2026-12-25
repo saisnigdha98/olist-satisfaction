@@ -333,3 +333,104 @@ WHERE v.in_period = 1
   AND o.order_delivered_carrier_date IS NOT NULL
 GROUP BY v.order_month
 ORDER BY v.order_month;
+
+
+-- Product quality deep-dive. 
+
+
+-- Product quality: bad reviews by number of photos (on-time, single-item orders)
+
+
+SELECT CASE WHEN p.product_photos_qty IS NULL THEN '0 unknown'
+            WHEN p.product_photos_qty = 1 THEN '1 photo'
+            WHEN p.product_photos_qty <= 3 THEN '2-3 photos'
+            ELSE '4+ photos' END AS photos,
+       COUNT(*) AS orders,
+       ROUND(100 * AVG(v.is_low_review), 1) AS low_review_pct
+FROM vw_order_items v
+JOIN products p ON p.product_id = v.product_id
+WHERE v.in_period = 1 AND v.is_late = 0 AND v.item_count = 1
+GROUP BY photos
+ORDER BY photos;
+
+
+-- Product quality: bad reviews by description length (characters)
+
+
+SELECT CASE WHEN p.product_description_length IS NULL THEN '0 unknown'
+            WHEN p.product_description_length < 300  THEN '1 short (<300)'
+            WHEN p.product_description_length < 800  THEN '2 medium (300-800)'
+            WHEN p.product_description_length < 1500 THEN '3 long (800-1500)'
+            ELSE '4 very long (1500+)' END AS description,
+       COUNT(*) AS orders,
+       ROUND(100 * AVG(v.is_low_review), 1) AS low_review_pct
+FROM vw_order_items v
+JOIN products p ON p.product_id = v.product_id
+WHERE v.in_period = 1 AND v.is_late = 0 AND v.item_count = 1
+GROUP BY description
+ORDER BY description;
+
+
+-- Product quality: bad reviews by product weight
+
+
+SELECT CASE WHEN v.product_weight_g IS NULL THEN '0 unknown'
+            WHEN v.product_weight_g < 500   THEN '1 light (<0.5 kg)'
+            WHEN v.product_weight_g < 2000  THEN '2 medium (0.5-2 kg)'
+            WHEN v.product_weight_g < 10000 THEN '3 heavy (2-10 kg)'
+            ELSE '4 very heavy (10+ kg)' END AS weight,
+       COUNT(*) AS orders,
+       ROUND(100 * AVG(v.is_low_review), 1) AS low_review_pct
+FROM vw_order_items v
+WHERE v.in_period = 1 AND v.is_late = 0 AND v.item_count = 1
+GROUP BY weight
+ORDER BY weight;
+
+
+
+-- Product quality: complaint themes in bad reviews (on-time, single-item orders)
+
+
+SELECT v.category,
+       COUNT(*) AS bad_reviews_with_comment,
+       ROUND(100 * AVG(r.review_comment_message LIKE '%defeit%'), 1) AS defect_pct,
+       ROUND(100 * AVG(r.review_comment_message LIKE '%quebr%'
+                    OR r.review_comment_message LIKE '%danific%'), 1) AS broken_pct,
+       ROUND(100 * AVG(r.review_comment_message LIKE '%diferente%'), 1) AS different_pct,
+       ROUND(100 * AVG(r.review_comment_message LIKE '%errad%'), 1) AS wrong_item_pct,
+       ROUND(100 * AVG(r.review_comment_message LIKE '%falt%'
+                    OR r.review_comment_message LIKE '%incomplet%'), 1) AS missing_pct
+FROM vw_order_items v
+JOIN reviews r ON r.order_id = v.order_id
+WHERE v.in_period = 1 AND v.is_late = 0 AND v.item_count = 1
+  AND v.is_low_review = 1
+  AND r.review_comment_message IS NOT NULL
+  AND r.review_comment_message <> ''
+  AND v.category IN ('office_furniture', 'furniture_decor', 'bed_bath_table',
+                     'computers_accessories', 'telephony', 'electronics')
+GROUP BY v.category
+ORDER BY bad_reviews_with_comment DESC;
+
+
+
+-- Complaint themes: single-item vs multi-item orders (on-time, bad reviews with a comment)
+
+
+SELECT CASE WHEN v.item_count = 1 THEN '1 item' ELSE '2+ items' END AS order_type,
+       COUNT(*) AS bad_reviews_with_comment,
+       ROUND(100 * AVG(r.review_comment_message LIKE '%defeit%'), 1) AS defect_pct,
+       ROUND(100 * AVG(r.review_comment_message LIKE '%quebr%'
+                    OR r.review_comment_message LIKE '%danific%'), 1) AS broken_pct,
+       ROUND(100 * AVG(r.review_comment_message LIKE '%diferente%'), 1) AS different_pct,
+       ROUND(100 * AVG(r.review_comment_message LIKE '%errad%'), 1) AS wrong_item_pct,
+       ROUND(100 * AVG(r.review_comment_message LIKE '%falt%'
+                    OR r.review_comment_message LIKE '%incomplet%'), 1) AS missing_pct
+FROM vw_orders v
+JOIN reviews r ON r.order_id = v.order_id
+WHERE v.in_period = 1
+  AND v.is_late = 0
+  AND v.is_low_review = 1
+  AND r.review_comment_message IS NOT NULL
+  AND r.review_comment_message <> ''
+GROUP BY order_type
+ORDER BY order_type;

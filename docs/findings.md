@@ -72,3 +72,17 @@ Period: Jan 2017 – Aug 2018, delivered orders with a review.
 - Carrier transit (carrier → customer) averaged ~8.5 days in normal months but 13.4 (Feb 2018) and 13.0 (Mar 2018), i.e. 4–5 days slower than usual; back to 8.6 in Apr. No carrier service standard in the data, so "slower" is relative to Olist's own baseline.
 - Breadth check: orders with >15 days in carrier transit rose from ~10–13% (normal months) to ~30% in Feb–Mar 2018; >25 days rose from ~2–4% to 11–13%. A broad slowdown, not a few outliers.
 - Carrier slowdown actually started in Nov 2017 (>15 days: 20.5% Nov, 25.0% Dec, 19.5% Jan), but late % stayed low in Dec–Jan (7.5%, 5.7%). Possible reason: longer delivery estimates over the holidays. Question for stakeholder: were estimates extended in Dec–Jan but not in Feb–Mar?
+
+
+## Product & listing quality deep-dive (on-time, single-item orders only)
+- Baseline: on-time single-item orders get ~7.5% bad reviews vs 14.7% overall → lateness + split parcels explain about half of all bad reviews.
+- Listing: number of photos and description length barely matter (7.1–7.7%), but products with NO listing info get 11.0% (1,144 orders), ~45% higher.
+- Weight: very heavy items (10+ kg) get 10.6% vs ~7.4% for others, even when on time. (Unknown weight 21.4% is only 14 orders – not reliable.)
+- Complaint themes in bad-review comments (keyword search, Portuguese; minimum estimates):
+  - bed_bath_table: "different from listing" 10.6%
+  - computers_accessories / electronics / telephony: "defect" 7.9% / 9.6% / 8.6%; telephony "wrong item" 8.6%
+  - furniture_decor: "broken" 8.3%
+  - office_furniture: "missing parts" 17.0%, "wrong item" 12.0%, "broken" 10.0% (only 100 comments)
+- Implication: category-specific fixes – complete listings, accurate bed & bath specs, defect tracking for electronics, packaging/kit checks for furniture.
+- Single vs multi-item check (on-time bad reviews with comments): "missing" mentioned in 15.8% of multi-item complaints vs 4.2% single-item (~4×); defect, broken, different and wrong-item complaints are all LOWER for multi-item orders.
+- Conclusion: multi-item bad reviews come from incomplete deliveries (split parcels), not product damage. Supports H5. Orders marked "on time" may still be missing parcels, since the delivery date may reflect only the first parcel.
