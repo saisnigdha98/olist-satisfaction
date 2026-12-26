@@ -86,3 +86,20 @@ Period: Jan 2017 – Aug 2018, delivered orders with a review.
 - Implication: category-specific fixes – complete listings, accurate bed & bath specs, defect tracking for electronics, packaging/kit checks for furniture.
 - Single vs multi-item check (on-time bad reviews with comments): "missing" mentioned in 15.8% of multi-item complaints vs 4.2% single-item (~4×); defect, broken, different and wrong-item complaints are all LOWER for multi-item orders.
 - Conclusion: multi-item bad reviews come from incomplete deliveries (split parcels), not product damage. Supports H5. Orders marked "on time" may still be missing parcels, since the delivery date may reflect only the first parcel.
+
+
+## H8 – Bad experiences stop customers coming back: PARTLY SUPPORTED
+- Only 3.0% of 93,350 customers ever placed a 2nd order (any time).
+- Fair test (first order Jan 2017–Feb 2018, repeat on a later date within 180 days):
+  - First review bad (1–2): 1.68% came back; neutral 1.96%; good (4–5) 2.04%
+  - First order late: 1.61% vs on time 2.00%
+- Direction is consistent (~20% lower after a bad/late first order), but the gap is small in customers (~14 late, ~26 bad-review) and may partly be chance.
+- Key insight: even happy customers return only ~2%, so low retention is mainly a business-model issue (product types, sales channel, no retention programme), not satisfaction. Needs a separate retention strategy.
+
+- Repeat by first-order category (single-item first orders, categories with 500+ customers):
+  - Highest: pet_shop 3.16%, fashion_bags_accessories 3.10%, sports_leisure 2.83%, bed_bath_table 2.67% ("restock" products)
+  - Lowest: cool_stuff 0.98%, office_furniture 1.12%, unknown 1.20%, luggage 1.21%, computers_accessories 1.31% (one-off/durable products)
+  - Repeat among happy customers ≈ repeat for everyone in every category → product type matters far more than satisfaction.
+  - bed_bath_table vs computers_accessories: similar bad reviews (13.9% vs 12.9%) but repeat 2.67% vs 1.31% → product type effect.
+  - Caution: small counts per category; trust the overall pattern, not small gaps.
+- Implication: focus retention (reorder reminders, cross-sell) on restock categories.

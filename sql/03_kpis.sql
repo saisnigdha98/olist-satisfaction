@@ -434,3 +434,48 @@ WHERE v.in_period = 1
   AND r.review_comment_message <> ''
 GROUP BY order_type
 ORDER BY order_type;
+
+
+-- H8: repeat rate by first-order review
+
+
+SELECT CASE WHEN first_review_score IS NULL THEN '0 no review'
+            WHEN first_review_score <= 2    THEN '1 bad (1-2)'
+            WHEN first_review_score = 3     THEN '2 neutral (3)'
+            ELSE '3 good (4-5)' END AS first_experience,
+       COUNT(*)                            AS customers,
+       SUM(came_back_180)                  AS came_back,
+       ROUND(100 * AVG(came_back_180), 2)  AS repeat_pct
+FROM vw_customer_first_order
+WHERE first_date >= '2017-01-01' AND first_date < '2018-03-01'
+GROUP BY first_experience
+ORDER BY first_experience;
+
+
+-- H8: repeat rate by whether the first order was late
+
+
+SELECT CASE WHEN first_late = 1 THEN 'First order late' ELSE 'First order on time' END AS first_delivery,
+       COUNT(*)                            AS customers,
+       SUM(came_back_180)                  AS came_back,
+       ROUND(100 * AVG(came_back_180), 2)  AS repeat_pct
+FROM vw_customer_first_order
+WHERE first_date >= '2017-01-01' AND first_date < '2018-03-01'
+GROUP BY first_delivery;
+
+
+-- H8 follow-up: repeat rate by category of the first order (single-item first orders)
+
+SELECT v.category,
+       COUNT(*)                                     AS customers,
+       ROUND(100 * AVG(f.first_low_review), 1)      AS bad_review_pct,
+       ROUND(100 * AVG(f.came_back_180), 2)         AS repeat_pct,
+       ROUND(100 * AVG(CASE WHEN f.first_review_score >= 4
+                            THEN f.came_back_180 END), 2) AS repeat_pct_happy
+FROM vw_customer_first_order f
+JOIN vw_order_items v ON v.order_id = f.first_order_id
+WHERE f.first_date >= '2017-01-01' AND f.first_date < '2018-03-01'
+  AND v.item_count = 1
+GROUP BY v.category
+HAVING customers >= 500
+ORDER BY repeat_pct DESC;

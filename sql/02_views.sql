@@ -82,3 +82,39 @@ FROM items i
 JOIN vw_orders vo     ON vo.order_id  = i.order_id
 LEFT JOIN products p  ON p.product_id = i.product_id
 LEFT JOIN sellers s   ON s.seller_id  = i.seller_id;
+
+
+
+
+USE olist;
+
+
+CREATE OR REPLACE VIEW vw_customer_first_order AS
+WITH ranked AS (
+    SELECT customer_unique_id, order_id, order_purchase_timestamp,
+           is_late, review_score, is_low_review,
+           ROW_NUMBER() OVER (PARTITION BY customer_unique_id
+                              ORDER BY order_purchase_timestamp, order_id) AS rn
+    FROM vw_orders
+),
+first_orders AS (
+    SELECT customer_unique_id,
+           order_id                 AS first_order_id,    -- NEW
+           order_purchase_timestamp AS first_date,
+           is_late       AS first_late,
+           review_score  AS first_review_score,
+           is_low_review AS first_low_review
+    FROM ranked
+    WHERE rn = 1
+)
+SELECT f.customer_unique_id, f.first_order_id,             -- NEW
+       f.first_date, f.first_late,
+       f.first_review_score, f.first_low_review,
+       COUNT(*) AS total_orders,
+       MAX(CASE WHEN DATE(r.order_purchase_timestamp) > DATE(f.first_date)
+                 AND r.order_purchase_timestamp <= f.first_date + INTERVAL 180 DAY
+                THEN 1 ELSE 0 END) AS came_back_180
+FROM first_orders f
+JOIN ranked r ON r.customer_unique_id = f.customer_unique_id
+GROUP BY f.customer_unique_id, f.first_order_id, f.first_date, f.first_late,
+         f.first_review_score, f.first_low_review;
